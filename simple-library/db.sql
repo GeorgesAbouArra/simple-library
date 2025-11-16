@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS simple_library;
+USE simple_library;
+
+CREATE TABLE IF NOT EXISTS authors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  author_id INT NOT NULL,
+  year INT,
+  FOREIGN KEY (author_id) REFERENCES authors(id)
+);
